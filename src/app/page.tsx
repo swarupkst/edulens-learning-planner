@@ -1,69 +1,169 @@
-import Image from "next/image";
+
+"use client";
+
+import { useState } from "react";
+
+import Header from "@/components/Header";
+import StudentProfile from "@/components/StudentProfile";
+import LearningPlanView from "@/components/LearningPlan";
+import LifeUpdate from "@/components/LifeUpdate";
+import PlanComparison from "@/components/PlanComparison";
+
+import { student, initialLearningPlan } from "@/data/student";
+
+import {
+  compareLearningPlans,
+  generateLearningPlan,
+} from "@/lib/plan-generator";
+
+import type {
+  LifeUpdate as LifeUpdateData,
+  LearningPlan,
+  GeneratedLearningPlan,
+} from "@/types";
 
 export default function Home() {
+  const [lifeUpdate, setLifeUpdate] =
+    useState<LifeUpdateData | null>(null);
+
+  const [previousPlan, setPreviousPlan] =
+    useState<LearningPlan>(initialLearningPlan);
+
+  const [currentPlan, setCurrentPlan] =
+    useState<LearningPlan>(initialLearningPlan);
+
+  const [generatedResult, setGeneratedResult] =
+    useState<GeneratedLearningPlan | null>(null);
+
+  // Generate a new learning plan after a life update.
+  const handleLifeUpdate = (update: LifeUpdateData) => {
+    setPreviousPlan(currentPlan);
+
+    const result = generateLearningPlan(currentPlan, update);
+
+    setLifeUpdate(update);
+    setCurrentPlan(result.plan);
+    setGeneratedResult(result);
+  };
+
+  const handleSkipStep = (stepId: string) => {
+    const skippedStep = currentPlan.steps.find(
+      (step) => step.id === stepId
+    );
+
+    if (!skippedStep) {
+      return;
+    }
+
+    const updatedPlan: LearningPlan = {
+      ...currentPlan,
+      id: `plan-${Date.now()}`,
+      steps: currentPlan.steps.filter((step) => step.id !== stepId),
+    };
+
+    setPreviousPlan(currentPlan);
+    setCurrentPlan(updatedPlan);
+    setGeneratedResult({
+      plan: updatedPlan,
+      changes: compareLearningPlans(
+        currentPlan,
+        updatedPlan,
+        `You chose to skip "${skippedStep.title}", so it was removed from your active plan.`
+      ),
+      summary: `You skipped "${skippedStep.title}". The rest of your learning plan remains unchanged.`,
+    });
+  };
+
+  // Restore the original learning plan.
+  const handleReset = () => {
+    setLifeUpdate(null);
+    setPreviousPlan(initialLearningPlan);
+    setCurrentPlan(initialLearningPlan);
+    setGeneratedResult(null);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <Header studentName={student.name} avatar={student.avatar} />
+
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* Welcome Section */}
+        <section className="mb-8">
+          <p className="text-sm font-medium text-blue-600">
+            Student Operating System
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
+            Welcome back, {student.name}!
+          </h1>
+
+          <p className="mt-2 text-gray-600">
+            Manage your learning journey and adapt your study plan
+            as your priorities change.
+          </p>
+        </section>
+
+        {/* Student Profile */}
+        <section className="mb-8">
+          <StudentProfile
+            student={{
+              ...student,
+              weeklyStudyHours:
+                lifeUpdate?.weeklyStudyHours ?? student.weeklyStudyHours,
+            }}
+          />
+        </section>
+
+        {/* Current Learning Plan */}
+        <section className="mb-8">
+          <LearningPlanView
+            plan={currentPlan}
+            onSkipStep={handleSkipStep}
+          />
+        </section>
+
+        {/* Life Update Section */}
+        <section className="mb-8">
+          <LifeUpdate
+            key={`${lifeUpdate?.type ?? "initial"}:${lifeUpdate?.weeklyStudyHours ?? student.weeklyStudyHours}:${lifeUpdate?.message ?? ""}`}
+            currentHours={
+              lifeUpdate?.weeklyStudyHours ??
+              student.weeklyStudyHours
+            }
+            onUpdate={handleLifeUpdate}
+          />
+        </section>
+
+        {/* Before and After Comparison */}
+        {generatedResult && (
+          <PlanComparison
+            previousPlan={previousPlan}
+            updatedPlan={currentPlan}
+            result={generatedResult}
+          />
+        )}
+
+        {/* Reset Button */}
+        {generatedResult && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={handleReset}
+              className="rounded-xl border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-400 hover:bg-gray-100"
+            >
+              Reset to Original Plan
+            </button>
+          </div>
+        )}
       </main>
+
+      {/* Footer */}
+      <footer className="mt-12 border-t border-gray-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-6 text-center text-sm text-gray-500 sm:px-6 lg:px-8">
+          EduLens — AI-powered Student Learning Planner
+        </div>
+      </footer>
     </div>
   );
 }
