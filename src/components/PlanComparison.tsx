@@ -14,19 +14,19 @@ interface PlanComparisonProps {
 const statusConfig = {
   new: {
     label: "New",
-    className: "bg-green-100 text-green-700",
+    className: "border border-[#bde5c9] bg-[#effaf2] text-[#28784a]",
   },
   modified: {
     label: "Modified",
-    className: "bg-amber-100 text-amber-700",
+    className: "border border-[#f5ddb3] bg-[#fff8eb] text-[#9b6718]",
   },
   removed: {
     label: "Removed",
-    className: "bg-red-100 text-red-700",
+    className: "border border-[#f3c7c7] bg-[#fff1f1] text-[#a84444]",
   },
   unchanged: {
     label: "Unchanged",
-    className: "bg-gray-100 text-gray-700",
+    className: "border border-[#dceaf0] bg-[#f7fbfd] text-[#55717f]",
   },
 };
 
@@ -78,7 +78,7 @@ export default function PlanComparison({
     return (
       <div
         key={`${side}-${step.id}`}
-        className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md"
+        className="rounded-lg border border-[#dceaf0] bg-white p-4 shadow-sm transition hover:border-[#1db9c7] hover:shadow-md"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h4 className="font-semibold text-gray-900">
@@ -155,7 +155,7 @@ export default function PlanComparison({
       </div>
 
       {/* Change Summary */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+      <div className="rounded-lg border border-[#dceaf0] bg-white p-5 shadow-[0_12px_35px_rgba(23,110,150,0.07)] sm:p-6">
         <h3 className="text-lg font-semibold text-gray-900">
           Change Summary
         </h3>
@@ -168,7 +168,7 @@ export default function PlanComparison({
           {statusItems.map((item) => (
             <div
               key={item.key}
-              className="rounded-xl bg-gray-50 p-4"
+              className="rounded-lg border border-[#dceaf0] bg-[#f7fbfd] p-4"
             >
               <p className="text-sm text-gray-500">
                 {item.label}
@@ -186,7 +186,7 @@ export default function PlanComparison({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Previous Plan */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+          <div className="rounded-lg border border-[#dceaf0] bg-[#f7fbfd] p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Before Update
             </p>
@@ -213,8 +213,8 @@ export default function PlanComparison({
 
         {/* Updated Plan */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <div className="rounded-lg border border-[#b8dde7] bg-[#edf8fa] p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#176e96]">
               After Update
             </p>
 

@@ -1,7 +1,7 @@
 
 // src/components/Header.tsx
 
-import { GraduationCap } from "lucide-react";
+import Image from "next/image";
 
 interface HeaderProps {
   studentName: string;
@@ -13,14 +13,19 @@ export default function Header({
   avatar,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <header className="sticky top-0 z-50 border-b border-[#dceaf0] bg-white/92 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-6 lg:px-8">
 
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <div className="rounded-xl bg-blue-600 p-2">
-            <GraduationCap className="h-6 w-6 text-white" />
-          </div>
+          <Image
+            src="/edulens-logo.png"
+            alt="EduLens"
+            width={32}
+            height={32}
+            className="h-10 w-10"
+            priority
+          />
 
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900">

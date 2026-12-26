@@ -17,10 +17,10 @@ export default function StepCard({
   onSkip,
 }: StepCardProps) {
   return (
-    <article className="flex gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-200 hover:shadow-sm">
+    <article className="flex gap-4 rounded-lg border border-[#dceaf0] bg-white p-4 transition hover:border-[#1db9c7] hover:shadow-[0_8px_24px_rgba(23,110,150,0.08)]">
 
       {/* Step Number */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-700">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf5f8] font-black text-[#176e96]">
         {String(index + 1).padStart(2, "0")}
       </div>
 

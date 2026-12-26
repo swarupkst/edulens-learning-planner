@@ -21,11 +21,11 @@ export default function LearningPlanView({
   );
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-lg border border-[#dceaf0] bg-white p-6 shadow-[0_12px_35px_rgba(23,110,150,0.07)]">
 
       {/* Heading */}
       <div className="mb-2 flex items-center gap-2">
-        <div className="rounded-lg bg-blue-100 p-2 text-blue-700">
+        <div className="rounded-lg bg-[#edf5f8] p-2 text-[#176e96]">
           <Route size={20} />
         </div>
 
@@ -40,7 +40,7 @@ export default function LearningPlanView({
       </div>
 
       {/* Summary */}
-      <div className="my-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-4">
+      <div className="my-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#dceaf0] bg-[#f7fbfd] p-4">
         <div>
           <p className="text-xs text-slate-500">
             Current Learning Plan
@@ -54,7 +54,7 @@ export default function LearningPlanView({
           <p className="text-xs text-slate-500">
             Total Estimated Time
           </p>
-          <p className="font-bold text-blue-700">
+          <p className="font-black text-[#176e96]">
             {totalHours} Hours
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function LearningPlanView({
       </div>
 
       {/* Footer */}
-      <div className="mt-5 flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4">
+      <div className="mt-5 flex items-start gap-2 rounded-lg border border-[#dceaf0] bg-[#edf8fa] p-4">
         <Sparkles
           size={18}
           className="mt-0.5 shrink-0 text-blue-600"

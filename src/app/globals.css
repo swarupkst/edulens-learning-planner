@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbfdff;
+  --foreground: #17283b;
+  --edulens-blue: #176e96;
+  --edulens-blue-dark: #155d7e;
+  --edulens-cyan: #1db9c7;
+  --edulens-orange: #ff7a32;
+  --edulens-sky: #edf5f8;
+  --edulens-line: #dceaf0;
 }
 
 @theme inline {
@@ -14,13 +20,29 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fbfdff;
+    --foreground: #17283b;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(rgba(23, 110, 150, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 110, 150, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #bfeaf2;
+  color: #15364a;
 }

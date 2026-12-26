@@ -118,11 +118,11 @@ export default function LifeUpdate({
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-lg border border-[#dceaf0] bg-white p-6 shadow-[0_12px_35px_rgba(23,110,150,0.07)]">
 
       {/* Heading */}
       <div className="mb-5 flex items-center gap-3">
-        <div className="rounded-xl bg-blue-100 p-3 text-blue-700">
+        <div className="rounded-lg bg-[#edf5f8] p-3 text-[#176e96]">
           <Sparkles size={22} />
         </div>
 
@@ -154,13 +154,13 @@ export default function LifeUpdate({
               type="button"
               onClick={() => handleScenarioSelect(scenario)}
               aria-pressed={isSelected}
-              className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left transition ${
+              className={`flex w-full items-center gap-3 rounded-lg border p-4 text-left transition ${
                 isSelected
-                  ? "border-blue-500 bg-blue-50 ring-1 ring-blue-500"
-                  : "border-slate-200 hover:border-blue-300 hover:bg-slate-50"
+                  ? "border-[#176e96] bg-[#edf8fa] ring-1 ring-[#176e96]"
+                  : "border-[#dceaf0] hover:border-[#1db9c7] hover:bg-[#f7fbfd]"
               }`}
             >
-              <div className="rounded-lg bg-white p-2 text-blue-600">
+              <div className="rounded-lg border border-[#dceaf0] bg-white p-2 text-[#176e96]">
                 <Icon size={20} />
               </div>
 
@@ -174,7 +174,7 @@ export default function LifeUpdate({
               </div>
 
               {isSelected && (
-                <span className="text-xs font-semibold text-blue-600">
+                <span className="text-xs font-bold text-[#176e96]">
                   Selected
                 </span>
               )}
@@ -205,7 +205,7 @@ export default function LifeUpdate({
             rows={3}
             maxLength={300}
             placeholder="Tell us about your new interests, goals or schedule..."
-            className="w-full resize-none rounded-xl border border-slate-200 p-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full resize-none rounded-lg border border-[#dceaf0] p-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#176e96] focus:ring-2 focus:ring-[#d8eef4]"
           />
 
           <p className="mt-1 text-right text-xs text-slate-400">
@@ -232,7 +232,7 @@ export default function LifeUpdate({
               onChange={(event) =>
                 setWeeklyHours(Number(event.target.value))
               }
-              className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-24 rounded-lg border border-[#dceaf0] px-3 py-2 text-sm outline-none focus:border-[#176e96] focus:ring-2 focus:ring-[#d8eef4]"
             />
 
             <span className="text-sm text-slate-500">
@@ -252,7 +252,7 @@ export default function LifeUpdate({
         <button
           type="submit"
           disabled={isLoading}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#ff7a32] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(255,122,50,0.20)] transition hover:bg-[#ed681f] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? (
             <>

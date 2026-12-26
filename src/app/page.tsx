@@ -83,22 +83,23 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Header */}
       <Header studentName={student.name} avatar={student.avatar} />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Welcome Section */}
         <section className="mb-8">
-          <p className="text-sm font-medium text-blue-600">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#176e96]">
             Student Operating System
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
-            Welcome back, {student.name}!
+          <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-tight text-[#17283b] sm:text-5xl">
+            Welcome back,{" "}
+            <span className="text-[#176e96]">{student.name}</span>
           </h1>
 
-          <p className="mt-2 text-gray-600">
+          <p className="mt-3 max-w-2xl text-base leading-7 text-[#66808f]">
             Manage your learning journey and adapt your study plan
             as your priorities change.
           </p>
@@ -150,7 +151,7 @@ export default function Home() {
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-xl border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-400 hover:bg-gray-100"
+              className="rounded-xl border border-[#dceaf0] bg-white px-6 py-3 text-sm font-bold text-[#176e96] shadow-sm transition hover:border-[#176e96] hover:shadow-md"
             >
               Reset to Original Plan
             </button>
@@ -159,7 +160,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-12 border-t border-gray-200 bg-white">
+      <footer className="mt-12 border-t border-[#dceaf0] bg-white/80">
         <div className="mx-auto max-w-7xl px-4 py-6 text-center text-sm text-gray-500 sm:px-6 lg:px-8">
           EduLens — AI-powered Student Learning Planner
         </div>

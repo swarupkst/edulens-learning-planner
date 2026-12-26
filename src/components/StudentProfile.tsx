@@ -19,11 +19,11 @@ export default function StudentProfile({
   student,
 }: StudentProfileProps) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-lg border border-[#dceaf0] bg-white p-6 shadow-[0_12px_35px_rgba(23,110,150,0.07)]">
 
       {/* Profile Heading */}
       <div className="mb-6 flex items-center gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-xl font-bold text-blue-700">
+        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#edf5f8] text-xl font-black text-[#176e96]">
           {student.avatar}
         </div>
 
@@ -40,8 +40,8 @@ export default function StudentProfile({
       {/* Career and Study Hours */}
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-        <div className="rounded-xl bg-blue-50 p-4">
-          <div className="mb-2 flex items-center gap-2 text-blue-700">
+        <div className="rounded-lg border border-[#dceaf0] bg-[#f7fbfd] p-4">
+          <div className="mb-2 flex items-center gap-2 text-[#176e96]">
             <BriefcaseBusiness size={18} />
             <span className="text-sm font-medium">
               Career Goal
@@ -53,8 +53,8 @@ export default function StudentProfile({
           </p>
         </div>
 
-        <div className="rounded-xl bg-emerald-50 p-4">
-          <div className="mb-2 flex items-center gap-2 text-emerald-700">
+        <div className="rounded-lg border border-[#dceaf0] bg-[#f7fbfd] p-4">
+          <div className="mb-2 flex items-center gap-2 text-[#176e96]">
             <Clock3 size={18} />
             <span className="text-sm font-medium">
               Weekly Study Time
@@ -81,7 +81,7 @@ export default function StudentProfile({
           {student.currentSkills.map((skill) => (
             <span
               key={skill}
-              className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700"
+              className="rounded-full border border-[#dceaf0] bg-[#edf5f8] px-3 py-1.5 text-xs font-bold text-[#176e96]"
             >
               {skill}
             </span>
