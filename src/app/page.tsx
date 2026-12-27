@@ -162,7 +162,17 @@ export default function Home() {
       {/* Footer */}
       <footer className="mt-12 border-t border-[#dceaf0] bg-white/80">
         <div className="mx-auto max-w-7xl px-4 py-6 text-center text-sm text-gray-500 sm:px-6 lg:px-8">
-          EduLens — AI-powered Student Learning Planner
+          <p>EduLens — AI-powered Student Learning Planner</p>
+          <br />
+          <p>
+    Developed by&nbsp;
+  <a
+    href="https://www.swarupkst.com"
+    className="font-bold text-blue-600 hover:text-blue-800"
+  >
+     Swarup Biswas
+  </a>
+</p>
         </div>
       </footer>
     </div>
